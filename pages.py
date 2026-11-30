@@ -396,9 +396,11 @@ def render_refs(ctx):
 
 
 def render_about(ctx):
-    """Über uns, vom Warum her: Kopf mit Bild, Kennzahlen, die Überzeugung in drei Schritten, vier Grundsätze mit Bild,
-    die Idee mit Selbstcheck, Hamburg und der Partner, Abschluss. Die Bilder sind gestaltete Glas-Motive (KI-erzeugt,
-    ElevenLabs), bewusst keine Fotos: kein Bild gibt vor, das Team oder ein Büro zu zeigen. Namen stehen hier keine."""
+    """Über uns, persönlich: Kopf mit Bild, Kennzahlen, ein Wort des Inhabers in der Ich-Form (nur Vorname, Monogramm
+    statt Foto, bis es ein echtes Foto gibt), vier Beispiele aus der Arbeit mit der Kundenstimme, vier Grundsätze mit Bild,
+    Hamburg und der Partner, Abschluss. Die Bilder sind ruhige, fotorealistische Motive (KI-erzeugt, ElevenLabs):
+    Arbeitsplatz, Skizzen, Hafen. Kein Bild zeigt Menschen oder gibt vor, das Team oder ein Büro zu sein.
+    Zahlen und Namen in den Beispielen stammen aus REFS und sind dort belegt."""
     def pic(key, alt, cls="", lazy=True):
         return (f'<span class="apic{" " + cls if cls else ""}"><img src="{ctx.a("img/about/" + key + ".webp")}" srcset="{ctx.a("img/about/" + key + "-sm.webp")} 640w, {ctx.a("img/about/" + key + ".webp")} 1280w" '
                 f'sizes="(max-width: 900px) 92vw, 640px" width="1280" height="720" alt="{e(alt)}" ' + ('loading="lazy" decoding="async"' if lazy else 'fetchpriority="high" decoding="async"') + '></span>')
@@ -410,18 +412,56 @@ def render_about(ctx):
   <div class="delta"><b>2–4</b><small>Wochen bis zur neuen Website</small></div>
   <div class="delta"><b>1</b><small>fester Ansprechpartner für Ihr Projekt</small></div>
 </div>"""
-    why = [
-        ("Was wir beobachten", "Viele Websites sind fertig, sobald sie online gehen. Danach veralten Öffnungszeiten, Anfragen verteilen sich auf Postfach, Telefon und WhatsApp, und Werbung führt auf Seiten, die niemand pflegt."),
-        ("Was wir daraus machen", "Wir bauen nicht nur die Seite, sondern den Weg dahinter: gefunden werden, überzeugen, anfragen, wiederkommen. Website, System und Werbung greifen ineinander – so weit, wie es sich für Ihren Betrieb lohnt."),
-        ("Warum wir bleiben", "Nach dem Livegang beginnt die eigentliche Arbeit. Ein KI-Agent hält Ihre Seite aktuell, wenn Sie ihm per WhatsApp schreiben, und unser Team ist da, wenn es um mehr geht."),
+    # Das Wort des Inhabers: Überzeugungen und Zusagen, keine Lebensgeschichte
+    promises = ticks([
+        "<b>Ein ehrliches Erstgespräch.</b> Wenn sich etwas für Ihren Betrieb nicht lohnt, sagen wir es Ihnen.",
+        "<b>Ihr Angebot innerhalb von 48 Stunden.</b> Transparent aufgeschlüsselt, ohne versteckte Kosten.",
+        "<b>Ein Entwurf, bevor wir fertig bauen.</b> Sie sehen früh, wie alles aussehen wird, und entscheiden mit.",
+    ], "letter__ticks")
+    letter = f"""
+<div class="letter">
+  <aside class="who" data-reveal>
+    <span class="who__mono" aria-hidden="true">D</span>
+    <p class="who__name"><b>Daniel</b><small>Inhaber von Medialyte</small></p>
+    <p class="who__text">Schreiben Sie uns oder buchen Sie direkt einen Termin. Das Erstgespräch ist kostenfrei.</p>
+    <div class="who__actions">{btn_book(ctx)}{btn_wa(ctx)}</div>
+  </aside>
+  <div class="letter__body" data-reveal style="--rd:1">
+    <p class="letter__hi">Guten Tag, ich bin Daniel, Inhaber von Medialyte.</p>
+    <p>Viele Betriebe haben längst eine Website. Was fehlt, ist das, was danach kommt: Anfragen, die wirklich ankommen. Kunden, die wiederkommen. Und jemand, der sich kümmert, wenn sich Öffnungszeiten, Preise oder Leistungen ändern.</p>
+    <p>Deshalb bauen wir bei Medialyte nicht nur die Seite, sondern den Weg dahinter: gefunden werden, überzeugen, anfragen, wiederkommen. Website, System und Werbung greifen ineinander – so weit, wie es sich für Ihren Betrieb lohnt. Und deshalb bleiben wir nach dem Livegang an Ihrer Seite: mit einem KI-Agenten, der Ihre Seite aktuell hält, und mit einem Team, das erreichbar ist.</p>
+    <p>Drei Dinge sage ich Ihnen persönlich zu:</p>
+    {promises}
+    <p>Ich freue mich darauf, Ihren Betrieb kennenzulernen.</p>
+    <p class="letter__sign"><b>Daniel</b><small>Inhaber von Medialyte</small></p>
+  </div>
+</div>"""
+    # Beispiele aus der Arbeit: (Schlüssel in REFS, Name, was wir gemacht haben)
+    proof = [
+        ("fassadentrio", "FassadenTrio", "Handwerk · Website in zehn Sprachen, Film und Kampagne"),
+        ("rechnungsradar", "RechnungsRadar", "Software · App-Entwicklung und Website"),
+        ("rubin", "Juwelier Rubin", "Handel · Website für eine Juwelierkette"),
+        ("ritz", "RITZ Instrument Transformers", "Industrie · Website-Entwurf für einen Konzern"),
     ]
-    why_cols = "".join(f'<div data-reveal style="--rd:{i}"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(why))
+    rows = "".join(
+        f'<li class="ledger__row" data-reveal style="--rd:{i % 2}"><div><h3>{e(name)}</h3><p>{e(what)}</p></div>'
+        f'<p class="ledger__num"><b>{e(REFS[k]["nums"][0][0])}</b><small>{e(REFS[k]["nums"][0][1])}</small></p></li>'
+        for i, (k, name, what) in enumerate(proof))
+    quote = f"""
+<figure class="quote" data-reveal style="--rd:1">
+  <svg class="quote__mark" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 30V17.6C0 7.9 5.3 1.6 15.9 0l1.6 4.3C11.6 5.9 8.6 9.1 8.3 14h7.3v16zm22.4 0V17.6c0-9.7 5.3-16 15.9-17.6L40 4.3C34 5.9 31 9.1 30.7 14H38v16z"/></svg>
+  <blockquote>
+    <p>Dank Medialyte hat meine Website für RechnungsRadar einen echten Qualitätssprung gemacht. Aus einer eher schlichten Seite ist ein professioneller Auftritt geworden, der Vertrauen schafft.</p>
+    <p>Seitdem erreichen mich deutlich mehr Anfragen von Steuerberatern. Die Zusammenarbeit war reibungslos, schnell und absolut zuverlässig – sehr empfehlenswert!</p>
+  </blockquote>
+  <figcaption>{img(ctx, 'img/logos/avatar-rechnungsradar.svg', 48, 48, 'Logo RechnungsRadar')}<span><b>Hannes Diedrichsen</b><small>Gründer von RechnungsRadar</small></span></figcaption>
+</figure>"""
     # Grundsätze: Bild, Titel, Text, Bildbeschreibung
     values = [
-        ("lupe", "Erst verstehen, dann bauen", "Jede Lösung beginnt mit Ihrer Zielgruppe und Ihren Abläufen, nicht mit einer Vorlage. Deshalb sehen Sie einen Entwurf, bevor wir fertig bauen.", "Eine Lupe aus Glas über dem Modell einer kleinen Ladenstraße"),
-        ("gespraech", "Ein fester Ansprechpartner", "Sie sprechen immer mit Menschen, die Ihr Projekt kennen – per Video, Telefon oder WhatsApp.", "Zwei Sprechblasen aus Glas, die sich überlagern"),
-        ("angebot", "Klare Angebote", "Pauschale plus Abo, transparent aufgeschlüsselt und ohne versteckte Kosten. Ihr Angebot erhalten Sie innerhalb von 48 Stunden.", "Ein durchsichtiges Blatt aus Glas mit einem roten Haken"),
-        ("bausteine", "Technik mit Zukunft", "Eigene KI-Agenten und moderne Technik ohne Plugin-Ballast – gebaut, um mit Ihrem Betrieb mitzuwachsen.", "Bausteine aus Glas, einer leuchtet rot, ein weiterer rastet gerade ein"),
+        ("skizzen", "Erst verstehen, dann bauen", "Jede Lösung beginnt mit Ihrer Zielgruppe und Ihren Abläufen, nicht mit einer Vorlage. Deshalb sehen Sie einen Entwurf, bevor wir fertig bauen.", "Skizzen für den Aufbau einer Website auf Papier, daneben Bleistift, Lineal und Haftnotizen"),
+        ("nachricht", "Ein fester Ansprechpartner", "Sie sprechen immer mit Menschen, die Ihr Projekt kennen – per Video, Telefon oder WhatsApp.", "Ein Smartphone mit einem Nachrichtenverlauf auf einem Schreibtisch, daneben eine Tasse"),
+        ("angebot", "Klare Angebote", "Pauschale plus Abo, transparent aufgeschlüsselt und ohne versteckte Kosten. Ihr Angebot erhalten Sie innerhalb von 48 Stunden.", "Ein ausgedrucktes Angebot auf einem Schreibtisch, daneben ein Füllfederhalter und eine Brille"),
+        ("code", "Technik mit Zukunft", "Eigene KI-Agenten und moderne Technik ohne Plugin-Ballast – gebaut, um mit Ihrem Betrieb mitzuwachsen.", "Ein Bildschirm mit Programmcode, davor eine Tastatur"),
     ]
     vcards = "".join(f"""
 <article class="mcard" data-reveal style="--rd:{i % 2}"><div class="mcard__media mcard__media--pic"><img src="{ctx.a('img/about/' + k + '.webp')}" srcset="{ctx.a('img/about/' + k + '-sm.webp')} 640w, {ctx.a('img/about/' + k + '.webp')} 1280w" sizes="(max-width: 900px) 92vw, 620px" width="1280" height="720" alt="{e(alt)}" loading="lazy" decoding="async"></div><div class="mcard__text"><h3>{e(t)}</h3><p>{e(d)}</p></div></article>""" for i, (k, t, d, alt) in enumerate(values))
@@ -429,31 +469,38 @@ def render_about(ctx):
              '<span><b>Offizieller IONOS Agency Partner.</b> Ihre Website läuft auf der Infrastruktur von IONOS – betreut von uns, Sie müssen sich um nichts kümmern.</span></p>')
     return (page_hero(ctx, [("Start", "/"), ("Über uns", "")], 'Damit aus Besuchern Kunden werden. <span class="quiet">Und Kunden bleiben.</span>',
                       "Medialyte ist eine Digitalagentur aus Hamburg. Wir bauen Websites, Kundenmanagement-Systeme und Kampagnen für Betriebe in ganz Deutschland – und stellen jedem Kunden einen KI-Agenten zur Seite, der alles aktuell hält.",
-                      btn_book(ctx) + btn_wa(ctx), pic("laden", "Ein kleiner Laden aus Glas mit offener, warm leuchtender Tür, auf die Glaskugeln zuschweben", "apic--hero", lazy=False))
+                      btn_book(ctx) + btn_wa(ctx), pic("schreibtisch", "Ein Schreibtisch am Abend: ein Laptop mit dem Entwurf einer Website, daneben ein Notizbuch mit Skizzen und eine Tasse", "apic--hero", lazy=False))
             + f"""
 <section class="section section--flush"><div class="wrap">{stats}</div></section>
 <section class="section section--deep">
   <div class="wrap why">
     <h2 class="why__h" data-reveal>Eine Website ist kein Ziel. <span class="quiet">Sie ist der Anfang einer Kundenbeziehung.</span></h2>
-    <div class="why__cols">{why_cols}</div>
+    {letter}
   </div>
 </section>
 <section class="section">
+  <div class="wrap">
+    {sh('Vom Handwerksbetrieb bis zum Industriekonzern.', 'Vier Beispiele aus unserer Arbeit – und was ein Kunde über die Zusammenarbeit sagt.', split=True)}
+    <div class="proof">
+      <div class="proof__list">
+        <ul class="ledger" role="list">{rows}</ul>
+        <a class="link" href="{ctx.u('/referenzen/')}">Alle Referenzen ansehen {icon('arrow')}</a>
+      </div>
+      {quote}
+    </div>
+  </div>
+</section>
+{logo_marquee(ctx)}
+<section class="section section--deep">
   <div class="wrap">
     {sh('Woran Sie uns erkennen', 'Vier Grundsätze, an denen Sie uns messen können – vom ersten Gespräch bis lange nach dem Livegang.', split=True)}
     <div class="more more--2">{vcards}</div>
   </div>
 </section>
-<section class="section section--deep">
-  <div class="wrap">
-    {sh('Unsere Idee: Vermehrung, Verbesserung, Verwaltung.', 'Ein Betrieb lebt von seinen Kundenbeziehungen. Deshalb sehen wir Website, System und Werbung nicht als einzelne Aufträge, sondern als Weg, den wir mit unseren Kunden gehen. Meist beginnt er mit einer neuen Website.', split=True)}
-    {idea(ctx)}
-  </div>
-</section>
 <section class="section">
   <div class="wrap">
     <div class="split asplit">
-      <div data-reveal="scale">{pic("karte", "Eine Standortnadel aus Glas auf einer dunklen Karte, von der Linien in alle Richtungen führen")}</div>
+      <div data-reveal="scale">{pic("hafen", "Ein Hafen in der Abenddämmerung: Kräne und Lichter spiegeln sich im Wasser")}</div>
       <div class="split__text asplit__text" data-reveal>
         <h2 class="h2">Aus Hamburg. <span class="quiet">Für Betriebe in ganz Deutschland.</span></h2>
         <p class="lead">Unser Sitz ist in Hamburg, unsere Kunden sitzen in ganz Deutschland. Wir arbeiten per Video-Call, Telefon und WhatsApp – in Hamburg gern auch persönlich bei Ihnen vor Ort.</p>

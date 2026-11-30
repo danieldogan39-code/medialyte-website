@@ -95,7 +95,7 @@
 .mcard__media--pic img{object-position:center}
 
 /* ---------- Über uns ---------- */
-/* Gestaltete Glas-Motive statt Fotos; Kennzahlen als Band; die Überzeugung groß gesetzt, darunter drei Schritte */
+/* Ruhige Fotomotive; Kennzahlen als Band; die Überzeugung groß gesetzt, darunter das Wort des Inhabers; Beispiele als Liste */
 .apic{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:var(--r-lg);border:1px solid var(--line-2);background:var(--navy-deep);box-shadow:var(--shadow-window)}
 .apic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .apic--hero{aspect-ratio:5/4}
@@ -103,14 +103,39 @@
 .deltas--band{margin-top:0}
 .why{display:grid;gap:clamp(36px,5vw,72px)}
 .why__h{max-width:19ch;font-size:clamp(2.4rem,1.2rem + 4.4vw,5.4rem);letter-spacing:-.046em;line-height:.98}
-.why__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
-.why__cols div{display:grid;gap:12px;align-content:start;padding-top:24px;border-top:1px solid var(--line-2)}
-.why__cols h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
-.why__cols p{font-size:1.04rem;line-height:1.6;color:var(--text-2)}
+/* Wort des Inhabers: links die Karte mit Monogramm (Platz für ein Foto), rechts der Brief */
+.letter{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(32px,5vw,88px);align-items:start}
+.who{display:grid;gap:20px;justify-items:start;padding:clamp(24px,2.6vw,36px);border-radius:var(--r-lg);border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.who__mono{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;font-size:2.6rem;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--text);background:radial-gradient(120% 120% at 30% 20%,var(--surface-3),var(--navy-lift));border:1px solid var(--line-3)}
+.who__name{display:grid;gap:4px}
+.who__name b{font-size:1.7rem;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.who__name small,.letter__sign small{font-size:.98rem;color:var(--steel)}
+.who__text{font-size:1rem;line-height:1.55;color:var(--text-2)}
+.who__actions{display:flex;flex-wrap:wrap;gap:10px}
+.letter__body{display:grid;gap:22px;max-width:64ch}
+.letter__body p{font-size:1.14rem;line-height:1.65;color:var(--text-2)}
+.letter__body .letter__hi{font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);letter-spacing:-.025em;line-height:1.25;color:var(--text)}
+.letter__ticks{gap:16px;padding:6px 0}
+.letter__ticks li{font-size:1.1rem;line-height:1.55}
+.letter__ticks b{color:var(--text);font-weight:500}
+.letter__ticks svg{color:var(--coral)}
+.letter__body .letter__sign{display:grid;gap:2px;margin-top:8px;padding-top:22px;border-top:1px solid var(--line-2)}
+.letter__sign b{font-size:1.5rem;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+/* Beispiele aus der Arbeit: Name und Leistung links, die Zahl rechts; daneben die Kundenstimme */
+.proof{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.proof__list{display:grid;gap:26px;justify-items:start}
+.ledger{list-style:none;display:grid;width:100%;border-top:1px solid var(--line-2)}
+.ledger__row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line-2)}
+.ledger__row h3{font-size:1.4rem;letter-spacing:-.025em;line-height:1.2}
+.ledger__row div{display:grid;gap:6px}
+.ledger__row div p{font-size:1rem;line-height:1.45;color:var(--steel)}
+.ledger__num{display:grid;gap:2px;justify-items:end;text-align:right}
+.ledger__num b{font-size:clamp(1.7rem,1.2rem + 1.4vw,2.5rem);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger__num small{font-size:.9rem;color:var(--steel)}
 .asplit__text{display:grid;gap:20px;justify-items:start}
 @media (max-width:900px){
   .apic--hero{aspect-ratio:16/10}
-  .why__cols{grid-template-columns:minmax(0,1fr);gap:26px}
+  .letter,.proof{grid-template-columns:minmax(0,1fr)}
   .deltas--band{grid-template-columns:repeat(2,minmax(0,1fr))}
   .deltas--band .delta:nth-child(3){padding-left:0;border-left:0}
   .deltas--band .delta:nth-child(n+3){padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}

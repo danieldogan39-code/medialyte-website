@@ -371,7 +371,6 @@ def render_mkt(ctx):
 def render_refs(ctx):
     more = [
         ("Hubo d’Moran", "Gemeinnütziger Verein", "Zweisprachige Website für einen gemeinnützigen Verein mit Spendenbereich und Buchprojekt.", "https://hubodmoran.com/"),
-        ("FassadenTrio", "Google Ads", "Zusätzlich zur Website: Google-Ads-Kampagne mit eigener Landingpage, Vorher-nachher-Regler und Fassaden-Check-Rechner.", ""),
         ("DELUXE Design", "E-Commerce", "Hochwertiger Online-Shop auf Shopify für eine Luxusmarke.", ""),
     ]
     mcards = "".join(f"""
@@ -381,7 +380,7 @@ def render_refs(ctx):
                       btn_book(ctx) + btn_wa(ctx))
             + f'<section class="section section--flush"><div class="wrap">{spotlight(ctx)}</div></section>'
             + f'<section class="section"><div class="wrap">{sh('Drei weitere Projekte. <span class="quiet">Drei völlig verschiedene Welten.</span>', "Ein Rechnungsmanagement-System, eine Juwelierkette mit vier Filialen und ein Industriekonzern mit über 1.500 Mitarbeitenden.", split=True)}{cases(ctx)}</div></section>'
-            + f'<section class="section section--deep"><div class="wrap">{sh("Mehr aus unserer Arbeit", split=True)}<div class="more">{mcards}</div></div></section>'
+            + f'<section class="section section--deep"><div class="wrap">{sh("Mehr aus unserer Arbeit", split=True)}<div class="more more--2">{mcards}</div></div></section>'
             + f'<section class="section"><div class="wrap">{sh('Vorher, nachher – <span class="quiet">und was es gebracht hat.</span>', 'Was der Relaunch für RechnungsRadar gebracht hat.', split=True)}{results(ctx)}</div></section>'
             + f'<section class="section section--deep section--marquee"><div class="wrap">{sh("Kunden und Partner", "Unternehmen, die mit Medialyte arbeiten – vom Restaurant bis zum Industriekonzern.", split=True)}</div><div data-reveal>{marquee_rows(ctx, 2)}</div></section>'
             + closing(ctx, "Ihr Projekt als nächste Referenz?", "Erzählen Sie uns davon.", "Im kostenfreien Erstgespräch hören wir zu und sagen Ihnen, was sich lohnt. Ihr Angebot erhalten Sie innerhalb von 48 Stunden."))
@@ -492,7 +491,7 @@ PAGES = [
                 breadcrumb_schema([("Start", "/"), ("Leistungen", "/leistungen/"), ("Online-Marketing", "/leistungen/online-marketing/")]), faq_schema(FAQ_MKT)]},
     {"path": "/referenzen/", "active": "referenzen",
      "title": "Referenzen & Projekte | Medialyte Digitalagentur",
-     "desc": "Referenzen von Medialyte: FassadenTrio, RechnungsRadar, Juwelier Rubin, RITZ Instrument Transformers, Hubo d’Moran und mehr – mit Vorschau der ganzen Seite.",
+     "desc": "Referenzen von Medialyte: FassadenTrio mit Website, Film und Kampagne, dazu RechnungsRadar, Juwelier Rubin, RITZ und mehr – mit Vorschau der ganzen Seite.",
      "render": render_refs, "after": _after_dialog, "priority": "0.8",
      "schema": [breadcrumb_schema([("Start", "/"), ("Referenzen", "/referenzen/")])]},
     {"path": "/ueber-uns/", "active": "ueber-uns",

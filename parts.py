@@ -21,11 +21,11 @@ LOGOS = [
 
 REFS = {
     "fassadentrio": {
-        "title": "FassadenTrio", "cat": "Handwerk · Website in zehn Sprachen",
-        "h": "Zeigt, rechnet vor und holt die Anfrage",
-        "text": "FassadenTrio aus Südlohn reinigt Fassaden mit sanftem Wasserdruck, deutschland- und europaweit. Wir haben die komplette Website neu gebaut: Ein Regler zeigt acht Fassaden vorher und nachher, ein Rechner stellt die Reinigung dem Neuanstrich gegenüber, und das Anfrageformular nimmt Fotos der Fassade gleich mit – alles in zehn Sprachen.",
-        "facts": [["Kunde", "FassadenTrio"], ["Branche", "Fassadenreinigung und Algenentfernung"], ["Leistungen", "Konzept, Design, Entwicklung, Vorher-nachher-Regler, Kostenrechner, Ratgeber, Anfrageformular mit Foto-Upload, zehn Sprachfassungen"], ["Online seit", "November 2026"]],
-        "nums": [["228", "Seiten"], ["10", "Sprachen"]], "nums_label": "Die Website",
+        "title": "FassadenTrio", "cat": "Handwerk · Website, Film und Kampagne",
+        "h": "Der Neuanstrich kann warten",
+        "text": "FassadenTrio aus Südlohn reinigt Fassaden mit sanftem Wasserdruck, deutschland- und europaweit. Wer Algen an der Wand hat, denkt aber zuerst an den Maler. Darum erzählen Website, Film, Ratgeber und Kampagne dieselbe Geschichte: Der Neuanstrich kann warten – und die Probefläche am eigenen Haus kostet nichts.",
+        "facts": [["Kunde", "FassadenTrio"], ["Branche", "Fassadenreinigung und Algenentfernung"], ["Leistungen", "Konzept und Positionierung, Website in zehn Sprachen, Reportage-Film, Kurzfilme zum Verfahren, Ratgeber, Anfrageformular mit Foto-Upload, Google Ads"], ["Online seit", "November 2026"]],
+        "nums": [["228", "Seiten"], ["1:08", "Minuten Film"]], "nums_label": "Der Umfang",
         "url": "https://www.fassaden-trio.de/", "host": "fassaden-trio.de", "visit": "fassaden-trio.de besuchen",
     },
     "rechnungsradar": {
@@ -54,19 +54,39 @@ REFS = {
     },
 }
 
+# Referenz im Rampenlicht: nicht „was haben wir gebaut“, sondern „warum so“. Erst die Sorge des Besuchers, dann zu jedem
+# Zweifel der Baustein, der ihn beantwortet (Film, Regler, Rechner, Zeichnung, Probefläche), dann Reichweite, zuletzt der Umfang.
+# Alle Angaben lassen sich auf fassaden-trio.de nachprüfen (Seitenzahl laut sitemap.xml, Sprachen laut Sprachwahl,
+# Artikel unter /ratgeber/, Regler „1 von 8“, Formular „Schritt 1 von 5“, Reportage 1:08 Min.). Keine Aussagen über Wirkung oder Zahlen des Kunden.
 SPOT = {
     "key": "fassadentrio",
     "badge": "Neu · online seit November 2026",
-    "h": '228 Seiten.<br>Zehn Sprachen.<br><span class="quiet">Ein Ziel: die Anfrage.</span>',
-    "lead": "Für den Fassadenreiniger FassadenTrio haben wir die komplette Website neu gebaut – ohne Baukasten und ohne WordPress. Jede Seite führt zum selben Schritt: der kostenlosen Probefläche.",
-    "nums": [("228", "Seiten"), ("10", "Sprachen"), ("10", "Ratgeber-Artikel"), ("8", "Fassaden im Vorher-nachher-Vergleich")],
-    # Bild, Breite der Kachel (von 12 Spalten), Darstellung (ganz = unbeschnitten, grau/karte = Hintergrund), Titel, Text, Bildbeschreibung
+    "h": 'Niemand träumt von einer Fassadenreinigung. <span class="quiet">Aber jeder davon, nicht streichen zu müssen.</span>',
+    "lead": "Wer Algen an der Hauswand hat, denkt an den Maler, an ein Gerüst und an eine hohe Rechnung. Mit dieser Sorge beginnt alles, was wir für FassadenTrio gebaut haben: Website, Film, Ratgeber und Kampagne erzählen dieselbe Geschichte.",
+    "note": "Die erste Zeile der Website nimmt die Sorge beim Wort: „Der Neuanstrich kann warten.“",
+    "why_h": 'Fünf Zweifel stehen zwischen Besuch und Anfrage. <span class="quiet">Jeder bekommt seine Antwort.</span>',
+    "film": {"file": "fassadentrio-reportage", "length": "1:08", "q": "Kann das überhaupt funktionieren?", "title": "Ein Film, der es zeigt.",
+             "text": "68 Sekunden Reportage vom Einsatz: drei Phasen, vom Boden aus, ohne Gerüst. Dazu drei Kurzfilme, die jede Phase einzeln zeigen. Was man mit eigenen Augen gesehen hat, muss einem niemand mehr versprechen.",
+             "meta": "Reportage · 1:08 Min. · mit Sprecher und Untertiteln"},
+    # Bild, Breite der Kachel (von 12 Spalten), Darstellung (ganz = unbeschnitten, grau/karte = Hintergrund), Zweifel, Antwort, Begründung, Bildbeschreibung
     "tiles": [
-        ("galerie", 7, "ganz", "Zeigt das Ergebnis, statt es zu behaupten", "Acht Fassaden, vorher und nachher. Besucher ziehen den Regler selbst über das Bild.", "Vorher-nachher-Regler mit acht Fassaden auf der Website von FassadenTrio"),
-        ("rechner", 5, "ganz grau", "Rechnet den Unterschied vor", "Wer den Preis seines Malerangebots einträgt, sieht sofort, was die Reinigung dagegen kostet.", "Kostenrechner: Neuanstrich für 12.000 Euro gegen Reinigung mit Langzeitschutz ab 3.600 Euro"),
-        ("sprache", 4, "", "Spricht zehn Sprachen", "Deutsch, Englisch, Französisch, Spanisch, Polnisch, Ungarisch, Niederländisch, Dänisch, Luxemburgisch und Tschechisch.", "Geöffnete Sprachwahl mit zehn Sprachen"),
-        ("anfrage", 4, "karte", "Fragt nur, was nötig ist", "Probefläche, Rückruf oder Infoblatt: fünf kurze Schritte, Fotos der Fassade gehen gleich mit.", "Anfrageformular, Schritt 1 von 5: Was dürfen wir für Sie tun?"),
-        ("zeichnung", 4, "ganz", "Erklärt die Technik mit einem Bild", "Teleskoplanzen bis zwölf Meter, kein Gerüst – eine Zeichnung statt drei Absätzen.", "Zeichnung: Reinigung eines Hauses vom Boden aus mit einer Teleskoplanze"),
+        ("galerie", 7, "ganz", "Und bei einem Haus wie meinem?", "Acht Fassaden zum Selberziehen.", "Vom Wohnhaus bis zum Gewerbeobjekt, jedes vorher und nachher. Wer den Regler selbst über das Bild zieht, überzeugt sich selbst.", "Vorher-nachher-Regler mit acht Fassaden auf der Website von FassadenTrio"),
+        ("rechner", 5, "ganz grau", "Was kostet mich das?", "Ein Rechner, der beim Malerangebot anfängt.", "Besucher tragen ein, was der Neuanstrich kosten würde. So steht der Preis der Reinigung nie allein da, sondern neben dem, was er erspart.", "Kostenrechner: Neuanstrich für 12.000 Euro gegen Reinigung mit Langzeitschutz ab 3.600 Euro"),
+        ("zeichnung", 5, "ganz", "Und das Gerüst vor dem Haus?", "Eine Zeichnung statt drei Absätzen.", "Ein Haus, ein Techniker, eine Lanze bis zwölf Meter. Der Einwand ist beantwortet, bevor ihn jemand ausspricht.", "Zeichnung: Reinigung eines Hauses vom Boden aus mit einer Teleskoplanze"),
+        ("anfrage", 7, "ganz karte", "Und wenn ich am Ende enttäuscht bin?", "Jede Seite bittet nur um einen Versuch.", "Das Ziel ist nie der Auftrag, sondern die kostenlose Probefläche am eigenen Haus. Zu einem Versuch sagt man leichter Ja – und das Formular fragt in fünf kurzen Schritten nur, was nötig ist.", "Anfrageformular, Schritt 1 von 5: Was dürfen wir für Sie tun?"),
+    ],
+    "reach_h": "Und damit die Geschichte auch ankommt",
+    "reach": [
+        ("Zehn Ratgeber-Artikel", "Sie beantworten die Fragen, die man stellt, lange bevor man einen Fassadenreiniger sucht – etwa „Fassade reinigen oder streichen?“."),
+        ("Zehn Sprachen", "FassadenTrio arbeitet in ganz Europa. Also liest man die Seite auf Deutsch, Englisch, Niederländisch, Polnisch und in sechs weiteren Sprachen."),
+        ("Google Ads", "Die Kampagne führt auf eine eigene Landingpage mit Vorher-nachher-Regler und Fassaden-Check-Rechner – dieselbe Geschichte in kurz."),
+    ],
+    "nums": [("228", "Seiten"), ("10", "Sprachen"), ("10", "Ratgeber-Artikel"), ("68", "Sekunden Film")],
+    # Kurzfassung für die Startseite: Zweifel und Antwort in einem Satz
+    "short": [
+        ("Kann das überhaupt funktionieren?", "Ein Film zeigt es in 68 Sekunden."),
+        ("Was kostet mich das?", "Ein Rechner stellt die Reinigung neben das Malerangebot."),
+        ("Und wenn ich am Ende enttäuscht bin?", "Jede Seite bittet nur um einen Versuch: die kostenlose Probefläche."),
     ],
 }
 
@@ -322,34 +342,63 @@ def cases(ctx, keys=("rechnungsradar", "rubin", "ritz")):
 
 
 def spotlight(ctx, details=True, tag="h2"):
-    """Das neueste Projekt groß: Bühnenbild der ganzen Seite, Kennzahlen und (details) Aufnahmen einzelner Bausteine."""
+    """Das neueste Projekt groß – erzählt vom Warum her. Startseite (details=False): Kopf, Bühne, drei Zweifel in je einem Satz.
+    Referenzseite: zusätzlich Film, vier Bausteine mit Bild, Reichweite und der Umfang in Zahlen."""
     k = SPOT["key"]; r = REFS[k]; m = _REFS_META[k]
-    nums = "".join(f"<div><b>{e(v)}</b><small>{e(l)}</small></div>" for v, l in SPOT["nums"])
-    tiles = ""
+    q = lambda t: f'<span class="spot__q">„{e(t)}“</span>'
+    sw, sh_ = m["stage"]
+    body = ""
     if details:
-        for i, (name, span, look, title, text, alt) in enumerate(SPOT["tiles"]):
+        f = SPOT["film"]
+        tiles = ""
+        for i, (name, span, look, zw, title, text, alt) in enumerate(SPOT["tiles"]):
             w, h = m["details"][name]
             cls = f"spot__tile spot__tile--{span}" + "".join(f" spot__tile--{x}" for x in look.split())
             tiles += f"""
-    <figure class="{cls}" data-reveal style="--rd:{i % 3}"><span class="spot__pic">{img(ctx, f'img/refs/{k}-{name}.webp', w, h, alt)}</span><figcaption><b>{e(title)}</b><span>{e(text)}</span></figcaption></figure>"""
-        tiles = f'\n  <div class="spot__grid">{tiles}\n  </div>'
-    more = "" if details else f'<a class="link" href="{ctx.u("/referenzen/")}#{k}">So ist die Seite gebaut {icon("arrow")}</a>'
-    sw, sh_ = m["stage"]
+    <figure class="{cls}" data-reveal style="--rd:{i % 2}"><span class="spot__pic">{img(ctx, f'img/refs/{k}-{name}.webp', w, h, alt)}</span><figcaption>{q(zw)}<b>{e(title)}</b><span>{e(text)}</span></figcaption></figure>"""
+        reach = "".join(f'<article data-reveal style="--rd:{i}"><h4>{e(t)}</h4><p>{e(d)}</p></article>' for i, (t, d) in enumerate(SPOT["reach"]))
+        nums = "".join(f"<div><b>{e(v)}</b><small>{e(l)}</small></div>" for v, l in SPOT["nums"])
+        body = f"""
+  <h3 class="spot__why" data-reveal>{SPOT['why_h']}</h3>
+  <div class="film spot__film" data-film>
+    <div class="film__frame" data-reveal="scale">
+      <video class="film__video" controls preload="none" playsinline poster="{ctx.a('video/' + f['file'] + '.webp')}" width="1280" height="720"
+        aria-label="Film für FassadenTrio: Reportage, {f['length']} Minuten, mit Untertiteln">
+        <source src="{ctx.a('video/' + f['file'] + '.mp4')}" type="video/mp4">
+        <track kind="captions" srclang="de" label="Deutsch" default src="{ctx.a('video/' + f['file'] + '.de.vtt')}">
+      </video>
+      <button class="film__play" type="button">
+        <span class="film__btn">{icon('play')}</span><span class="film__lbl"><b>Film abspielen</b><small>{e(f['meta'])}</small></span>
+      </button>
+    </div>
+    <div class="spot__say" data-reveal>{q(f['q'])}<h4>{e(f['title'])}</h4><p>{e(f['text'])}</p></div>
+  </div>
+  <div class="spot__grid">{tiles}
+  </div>
+  <div class="spot__reach"><h3 class="spot__h" data-reveal>{e(SPOT['reach_h'])}</h3><div class="more">{reach}</div></div>
+  <div class="spot__nums" data-reveal>{nums}</div>"""
+    else:
+        short = "".join(f'<div data-reveal style="--rd:{i}">{q(zw)}<b>{e(a)}</b></div>' for i, (zw, a) in enumerate(SPOT["short"]))
+        body = f"""
+  <div class="spot__short">{short}</div>
+  <div class="spot__more" data-reveal><a class="link" href="{ctx.u("/referenzen/")}#{k}">Die ganze Geschichte ansehen {icon("arrow")}</a></div>"""
     return f"""
 <div class="spot" id="{k}">
-  <div class="sh sh--split spot__head" data-reveal>
-    <div class="spot__title"><span class="badge badge--ok">{e(SPOT['badge'])}</span><{tag} class="h2">{SPOT['h']}</{tag}></div>
-    <div class="spot__intro"><p class="lead">{e(SPOT['lead'])}</p>
+  <div class="spot__head" data-reveal>
+    <span class="badge badge--ok">{e(SPOT['badge'])}</span>
+    <{tag} class="h2">{SPOT['h']}</{tag}>
+    <div class="spot__sub"><p class="lead">{e(SPOT['lead'])}</p>
       <div class="spot__actions"><button class="btn btn--light" type="button" data-ref="{k}">Vorschau öffnen</button><a class="btn btn--ghost" href="{r['url']}" target="_blank" rel="noopener">{e(r['visit'])} {icon('out')}</a></div></div>
   </div>
-  <button class="spot__stage" type="button" data-ref="{k}" aria-haspopup="dialog" aria-label="Vorschau öffnen: {e(r['title'])}" data-reveal>
-    <span class="frame spot__browser"><span class="frame__bar"><i></i><i></i><i></i><span class="frame__url">{icon('lock')}{e(r['host'])}</span></span>
-      <span class="case__shot spot__shot" data-scrub><img src="{ctx.a('img/refs/' + k + '-long.webp')}" srcset="{ctx.a('img/refs/' + k + '-long-sm.webp')} 640w, {ctx.a('img/refs/' + k + '-long.webp')} 1200w, {ctx.a('img/refs/' + k + '-stage.webp')} {sw}w" sizes="(max-width: 1380px) 92vw, 1270px" width="{sw}" height="{sh_}" alt="Website {e(r['title'])}" loading="lazy" decoding="async"></span></span>
-    <span class="phone spot__phone"><span class="phone__screen">{img(ctx, 'img/refs/' + k + '-mobile.webp', 600, 1299, '')}</span></span>
-    <span class="case__open">{icon('eye')} Vorschau öffnen</span>
-  </button>
-  <div class="spot__nums" data-reveal>{nums}</div>{tiles}
-  {f'<div class="spot__more" data-reveal>{more}</div>' if more else ''}
+  <div class="spot__show">
+    <button class="spot__stage" type="button" data-ref="{k}" aria-haspopup="dialog" aria-label="Vorschau öffnen: {e(r['title'])}" data-reveal>
+      <span class="frame spot__browser"><span class="frame__bar"><i></i><i></i><i></i><span class="frame__url">{icon('lock')}{e(r['host'])}</span></span>
+        <span class="case__shot spot__shot" data-scrub><img src="{ctx.a('img/refs/' + k + '-long.webp')}" srcset="{ctx.a('img/refs/' + k + '-long-sm.webp')} 640w, {ctx.a('img/refs/' + k + '-long.webp')} 1200w, {ctx.a('img/refs/' + k + '-stage.webp')} {sw}w" sizes="(max-width: 1380px) 92vw, 1270px" width="{sw}" height="{sh_}" alt="Website {e(r['title'])}" loading="lazy" decoding="async"></span></span>
+      <span class="phone spot__phone"><span class="phone__screen">{img(ctx, 'img/refs/' + k + '-mobile.webp', 600, 1299, '')}</span></span>
+      <span class="case__open">{icon('eye')} Vorschau öffnen</span>
+    </button>
+    <p class="spot__note" data-reveal>{e(SPOT['note'])}</p>
+  </div>{body}
 </div>"""
 
 

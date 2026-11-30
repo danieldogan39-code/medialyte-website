@@ -96,3 +96,13 @@ Das Dashboard prüft die Signatur und legt daraus einen Lead an. `slots.php` lie
 - [ ] Sitemap in der Google Search Console einreichen und neue Seiten zur Indexierung anmelden
 
 Bestätigt am 27.10.2026: Termin-Zeiten (Mo–Do 9–18 Uhr, Fr 9–16 Uhr, 30 Minuten), WhatsApp-Nummer, Kennzahlen von RechnungsRadar im Bereich Ergebnisse, Freigabe des RITZ-Entwurfs als Referenz. Die Beispiel-Betriebe im Cockpit (Trattoria Lume, Tischlerei Brandt, Zahnarztpraxis am Park, Kanzlei Lindqvist) sind erfunden und als Beispiel gekennzeichnet.
+
+## Fotomotive
+
+Ruhige, fotorealistische Motive liegen unter `src/assets/img/motive/` und `src/assets/img/about/` (je 1280 × 720 und eine
+kleine Fassung `-sm`). Sie sind KI-erzeugt (ElevenLabs) und zeigen bewusst keine Menschen: Ein Motiv steht für eine Branche
+oder ein Thema, nie für einen Kunden oder unser Team. Eingebunden werden sie mit `foto()` aus `parts.py`. Welche Branche
+welches Motiv bekommt, steht in `MOTIVE` (`seo_pages.py`); daraus entstehen die Kacheln der Branchen-Übersicht (`btiles()`)
+und der erste Abschnitt jeder Branchenseite (`bsplit()`). Leistungsseiten ohne eigene Ansicht bekommen ihr Bild über
+`SUB_VIS`: eine Aufnahme einer echten Kundenseite (`shot_visual()`, mit Hinweis, wessen Seite das ist), wo es eine gibt,
+sonst ein Motiv.

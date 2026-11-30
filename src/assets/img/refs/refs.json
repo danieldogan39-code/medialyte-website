@@ -13,5 +13,36 @@
   "long_h": 2400,
   "full_h": 8173,
   "mobile_full_h": 12413
+ },
+ "fassadentrio": {
+  "long_h": 2400,
+  "full_h": 11891,
+  "mobile_full_h": 16000,
+  "stage": [
+   1800,
+   3600
+  ],
+  "details": {
+   "galerie": [
+    1400,
+    693
+   ],
+   "rechner": [
+    1000,
+    675
+   ],
+   "sprache": [
+    900,
+    663
+   ],
+   "anfrage": [
+    900,
+    672
+   ],
+   "zeichnung": [
+    900,
+    785
+   ]
+  }
  }
 }

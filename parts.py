@@ -20,6 +20,14 @@ LOGOS = [
 ]
 
 REFS = {
+    "fassadentrio": {
+        "title": "FassadenTrio", "cat": "Handwerk · Website in zehn Sprachen",
+        "h": "Zeigt, rechnet vor und holt die Anfrage",
+        "text": "FassadenTrio aus Südlohn reinigt Fassaden mit sanftem Wasserdruck, deutschland- und europaweit. Wir haben die komplette Website neu gebaut: Ein Regler zeigt acht Fassaden vorher und nachher, ein Rechner stellt die Reinigung dem Neuanstrich gegenüber, und das Anfrageformular nimmt Fotos der Fassade gleich mit – alles in zehn Sprachen.",
+        "facts": [["Kunde", "FassadenTrio"], ["Branche", "Fassadenreinigung und Algenentfernung"], ["Leistungen", "Konzept, Design, Entwicklung, Vorher-nachher-Regler, Kostenrechner, Ratgeber, Anfrageformular mit Foto-Upload, zehn Sprachfassungen"], ["Online seit", "November 2026"]],
+        "nums": [["228", "Seiten"], ["10", "Sprachen"]], "nums_label": "Die Website",
+        "url": "https://www.fassaden-trio.de/", "host": "fassaden-trio.de", "visit": "fassaden-trio.de besuchen",
+    },
     "rechnungsradar": {
         "title": "RechnungsRadar", "cat": "Software · App-Entwicklung und Website",
         "h": "Rechnungen, die sich von selbst ablegen",
@@ -44,6 +52,22 @@ REFS = {
         "nums": [["1.500+", "Mitarbeitende"], ["60", "Länder mit Vertretung"]], "nums_label": "Der Kunde",
         "url": "https://ritz.entwurf.medialyte.de/", "host": "ritz.entwurf.medialyte.de", "visit": "Entwurf ansehen",
     },
+}
+
+SPOT = {
+    "key": "fassadentrio",
+    "badge": "Neu · online seit November 2026",
+    "h": '228 Seiten.<br>Zehn Sprachen.<br><span class="quiet">Ein Ziel: die Anfrage.</span>',
+    "lead": "Für den Fassadenreiniger FassadenTrio haben wir die komplette Website neu gebaut – ohne Baukasten und ohne WordPress. Jede Seite führt zum selben Schritt: der kostenlosen Probefläche.",
+    "nums": [("228", "Seiten"), ("10", "Sprachen"), ("10", "Ratgeber-Artikel"), ("8", "Fassaden im Vorher-nachher-Vergleich")],
+    # Bild, Breite der Kachel (von 12 Spalten), Darstellung (ganz = unbeschnitten, grau/karte = Hintergrund), Titel, Text, Bildbeschreibung
+    "tiles": [
+        ("galerie", 7, "ganz", "Zeigt das Ergebnis, statt es zu behaupten", "Acht Fassaden, vorher und nachher. Besucher ziehen den Regler selbst über das Bild.", "Vorher-nachher-Regler mit acht Fassaden auf der Website von FassadenTrio"),
+        ("rechner", 5, "ganz grau", "Rechnet den Unterschied vor", "Wer den Preis seines Malerangebots einträgt, sieht sofort, was die Reinigung dagegen kostet.", "Kostenrechner: Neuanstrich für 12.000 Euro gegen Reinigung mit Langzeitschutz ab 3.600 Euro"),
+        ("sprache", 4, "", "Spricht zehn Sprachen", "Deutsch, Englisch, Französisch, Spanisch, Polnisch, Ungarisch, Niederländisch, Dänisch, Luxemburgisch und Tschechisch.", "Geöffnete Sprachwahl mit zehn Sprachen"),
+        ("anfrage", 4, "karte", "Fragt nur, was nötig ist", "Probefläche, Rückruf oder Infoblatt: fünf kurze Schritte, Fotos der Fassade gehen gleich mit.", "Anfrageformular, Schritt 1 von 5: Was dürfen wir für Sie tun?"),
+        ("zeichnung", 4, "ganz", "Erklärt die Technik mit einem Bild", "Teleskoplanzen bis zwölf Meter, kein Gerüst – eine Zeichnung statt drei Absätzen.", "Zeichnung: Reinigung eines Hauses vom Boden aus mit einer Teleskoplanze"),
+    ],
 }
 
 FAQ_MAIN = [
@@ -295,6 +319,38 @@ def cases(ctx, keys=("rechnungsradar", "rubin", "ritz")):
   </div>
 </article>"""
     return f'<div class="cases">{out}</div>'
+
+
+def spotlight(ctx, details=True, tag="h2"):
+    """Das neueste Projekt groß: Bühnenbild der ganzen Seite, Kennzahlen und (details) Aufnahmen einzelner Bausteine."""
+    k = SPOT["key"]; r = REFS[k]; m = _REFS_META[k]
+    nums = "".join(f"<div><b>{e(v)}</b><small>{e(l)}</small></div>" for v, l in SPOT["nums"])
+    tiles = ""
+    if details:
+        for i, (name, span, look, title, text, alt) in enumerate(SPOT["tiles"]):
+            w, h = m["details"][name]
+            cls = f"spot__tile spot__tile--{span}" + "".join(f" spot__tile--{x}" for x in look.split())
+            tiles += f"""
+    <figure class="{cls}" data-reveal style="--rd:{i % 3}"><span class="spot__pic">{img(ctx, f'img/refs/{k}-{name}.webp', w, h, alt)}</span><figcaption><b>{e(title)}</b><span>{e(text)}</span></figcaption></figure>"""
+        tiles = f'\n  <div class="spot__grid">{tiles}\n  </div>'
+    more = "" if details else f'<a class="link" href="{ctx.u("/referenzen/")}#{k}">So ist die Seite gebaut {icon("arrow")}</a>'
+    sw, sh_ = m["stage"]
+    return f"""
+<div class="spot" id="{k}">
+  <div class="sh sh--split spot__head" data-reveal>
+    <div class="spot__title"><span class="badge badge--ok">{e(SPOT['badge'])}</span><{tag} class="h2">{SPOT['h']}</{tag}></div>
+    <div class="spot__intro"><p class="lead">{e(SPOT['lead'])}</p>
+      <div class="spot__actions"><button class="btn btn--light" type="button" data-ref="{k}">Vorschau öffnen</button><a class="btn btn--ghost" href="{r['url']}" target="_blank" rel="noopener">{e(r['visit'])} {icon('out')}</a></div></div>
+  </div>
+  <button class="spot__stage" type="button" data-ref="{k}" aria-haspopup="dialog" aria-label="Vorschau öffnen: {e(r['title'])}" data-reveal>
+    <span class="frame spot__browser"><span class="frame__bar"><i></i><i></i><i></i><span class="frame__url">{icon('lock')}{e(r['host'])}</span></span>
+      <span class="case__shot spot__shot" data-scrub><img src="{ctx.a('img/refs/' + k + '-long.webp')}" srcset="{ctx.a('img/refs/' + k + '-long-sm.webp')} 640w, {ctx.a('img/refs/' + k + '-long.webp')} 1200w, {ctx.a('img/refs/' + k + '-stage.webp')} {sw}w" sizes="(max-width: 1380px) 92vw, 1270px" width="{sw}" height="{sh_}" alt="Website {e(r['title'])}" loading="lazy" decoding="async"></span></span>
+    <span class="phone spot__phone"><span class="phone__screen">{img(ctx, 'img/refs/' + k + '-mobile.webp', 600, 1299, '')}</span></span>
+    <span class="case__open">{icon('eye')} Vorschau öffnen</span>
+  </button>
+  <div class="spot__nums" data-reveal>{nums}</div>{tiles}
+  {f'<div class="spot__more" data-reveal>{more}</div>' if more else ''}
+</div>"""
 
 
 def ref_dialog(ctx):

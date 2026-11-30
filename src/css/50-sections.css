@@ -209,6 +209,61 @@ html:not(.js) .po{justify-content:center}
   .case:nth-child(even) .case__phone{left:auto;right:0}
 }
 
+/* ---------- Referenz im Rampenlicht ---------- */
+/* Das neueste Projekt groß: Kopf, Bühne (Browser über die volle Breite, Smartphone davor), Kennzahlen, Detailaufnahmen */
+.spot{display:grid;gap:clamp(28px,3.6vw,56px);scroll-margin-top:calc(var(--header-h) + 24px)}
+.spot__head{margin-bottom:0}
+.spot__head .h2{max-width:none}
+.spot__title{display:grid;gap:22px;justify-items:start}
+.spot__title .badge{padding:6px 12px;font-size:.84rem}
+.spot__intro{display:grid;gap:24px}
+.spot__actions{display:flex;flex-wrap:wrap;gap:10px}
+.spot__stage{position:relative;display:block;width:100%;padding:0 0 4.2%;border:0;background:none;text-align:left;color:inherit;-webkit-tap-highlight-color:transparent}
+.spot__browser{display:block;border-radius:var(--r-lg)}
+.spot__shot{aspect-ratio:16/8.4}
+.spot__phone{position:absolute;right:4%;bottom:0;display:block;width:15.5%;border-radius:26px;padding:5px}
+.spot__phone .phone__screen{display:block;border-radius:21px;aspect-ratio:390/844}
+.spot__phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.spot__stage:focus-visible .case__open{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.spot__stage:hover .case__open{opacity:1;transform:none}}
+.spot__nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(16px,2.4vw,40px)}
+.spot__nums div{border-top:1px solid var(--line-2);padding-top:16px}
+.spot__nums b{display:block;font-size:clamp(2.3rem,1.3rem + 2.8vw,4rem);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
+.spot__nums small{display:block;margin-top:8px;font-size:.95rem;color:var(--steel);max-width:22ch}
+.spot__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.spot__tile{grid-column:span 4;display:flex;flex-direction:column;margin:0;border-radius:var(--r-lg);border:1px solid var(--line-2);background:var(--surface);overflow:hidden}
+.spot__tile--7{grid-column:span 7}
+.spot__tile--5{grid-column:span 5}
+.spot__pic{position:relative;display:block;flex:1 1 auto;aspect-ratio:4/3;background:#fff;overflow:hidden}
+.spot__tile--7 .spot__pic{aspect-ratio:2.02/1}
+.spot__tile--5 .spot__pic{aspect-ratio:1.44/1}
+.spot__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.spot__tile--ganz .spot__pic img{object-fit:contain;padding:5% 6%}
+.spot__tile--grau .spot__pic{background:#F6F6F7}
+.spot__tile--karte .spot__pic{background:#0E1419}
+.spot__tile--karte .spot__pic img{object-fit:contain;padding:7% 8%}
+.spot__tile figcaption{display:grid;gap:6px;padding:20px 22px 24px;border-top:1px solid var(--line)}
+.spot__tile figcaption b{font-size:1.14rem;font-weight:600;letter-spacing:-.015em;color:var(--text)}
+.spot__tile figcaption span{font-size:.97rem;line-height:1.5;color:var(--text-2)}
+.spot__more{display:flex}
+.spot-after{margin-top:clamp(80px,10vw,150px)}
+@media (max-width:900px){
+  .spot__shot{aspect-ratio:16/10.5}
+  .spot__stage{padding-bottom:7%}
+  .spot__phone{width:23%;right:3%;border-radius:20px;padding:4px}
+  .spot__phone .phone__screen{border-radius:16px}
+  .spot__nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spot__tile,.spot__tile--5{grid-column:span 6}
+  .spot__tile--7{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .spot__tile,.spot__tile--5,.spot__tile--7{grid-column:1/-1}
+  .spot__tile .spot__pic{aspect-ratio:3/2}
+  .spot__tile--7 .spot__pic{aspect-ratio:2.02/1}
+  .spot__actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .spot__actions .btn{width:100%}
+}
+
 /* ---------- Vorher / Nachher ---------- */
 .res{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,4vw,56px);align-items:stretch}
 /* Handy: höherer Ausschnitt aus der Bildmitte, damit beide Seiten lesbar bleiben */

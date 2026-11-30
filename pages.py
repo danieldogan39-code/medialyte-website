@@ -12,7 +12,7 @@ import mocks
 from extras import gratis_band
 from parts import (FAQ_MAIN, PROCESS, REFS, LOGOS, _LOGO_DIMS, book_link, booking_widget, btn_book, btn_wa,
                    cases, closing, compare, faq_block, feats, film, film_link, svc_film, SVC_FILMS, FILM_LENGTH, idea, img, impact, journey, logo_marquee, marquee_rows, page_hero, plans,
-                   process, ref_dialog, results, sh, ticks)
+                   process, ref_dialog, results, sh, ticks, spotlight)
 
 
 # ======================================================================= Startseite
@@ -54,9 +54,12 @@ def render_home(ctx):
     referenzen = f"""
 <section class="section" id="referenzen">
   <div class="wrap">
-    {sh('Drei Projekte. <span class="quiet">Drei völlig verschiedene Welten.</span>', 'Ein Rechnungsmanagement-System, eine Juwelierkette mit vier Filialen und ein Industriekonzern mit über 1.500 Mitarbeitenden. Öffnen Sie ein Projekt und scrollen Sie durch die ganze Seite.', split=True)}
+    {spotlight(ctx, details=False)}
+    <div class="spot-after">
+    {sh('Drei weitere Projekte. <span class="quiet">Drei völlig verschiedene Welten.</span>', 'Ein Rechnungsmanagement-System, eine Juwelierkette mit vier Filialen und ein Industriekonzern mit über 1.500 Mitarbeitenden. Öffnen Sie ein Projekt und scrollen Sie durch die ganze Seite.', split=True)}
     {cases(ctx)}
-    <div class="cases__more" data-reveal><span>Außerdem für Hubo d’Moran, FassadenTrio, DELUXE Design, GADO Energie und viele mehr.</span><a class="link" href="{ctx.u('/referenzen/')}">Alle Referenzen {icon('arrow')}</a></div>
+    </div>
+    <div class="cases__more" data-reveal><span>Außerdem für Hubo d’Moran, DELUXE Design, GADO Energie und viele mehr.</span><a class="link" href="{ctx.u('/referenzen/')}">Alle Referenzen {icon('arrow')}</a></div>
   </div>
 </section>"""
 
@@ -368,15 +371,16 @@ def render_mkt(ctx):
 def render_refs(ctx):
     more = [
         ("Hubo d’Moran", "Gemeinnütziger Verein", "Zweisprachige Website für einen gemeinnützigen Verein mit Spendenbereich und Buchprojekt.", "https://hubodmoran.com/"),
-        ("FassadenTrio", "Dienstleister", "Google-Ads-Kampagne und Landingpage mit Vorher-Nachher-Regler, Ablauf und Fassaden-Check-Rechner.", ""),
+        ("FassadenTrio", "Google Ads", "Zusätzlich zur Website: Google-Ads-Kampagne mit eigener Landingpage, Vorher-nachher-Regler und Fassaden-Check-Rechner.", ""),
         ("DELUXE Design", "E-Commerce", "Hochwertiger Online-Shop auf Shopify für eine Luxusmarke.", ""),
     ]
     mcards = "".join(f"""
 <article data-reveal style="--rd:{i}"><span class="case__cat">{e(c)}</span><h3>{e(n)}</h3><p>{e(d)}</p>{f'<a class="link" href="{u}" target="_blank" rel="noopener">Website ansehen {icon("out")}</a>' if u else ''}</article>""" for i, (n, c, d, u) in enumerate(more))
     return (page_hero(ctx, [("Start", "/"), ("Referenzen", "")], 'Projekte, <span class="quiet">die Kunden gewinnen.</span>',
-                      "Vom digitalen Produkt über die Juwelierkette bis zum Industriekonzern – eine Auswahl unserer Arbeiten. Öffnen Sie ein Projekt und scrollen Sie durch die ganze Seite.",
+                      "Vom Handwerksbetrieb über die Juwelierkette bis zum Industriekonzern – eine Auswahl unserer Arbeiten. Öffnen Sie ein Projekt und scrollen Sie durch die ganze Seite.",
                       btn_book(ctx) + btn_wa(ctx))
-            + f'<section class="section section--flush"><div class="wrap">{cases(ctx)}</div></section>'
+            + f'<section class="section section--flush"><div class="wrap">{spotlight(ctx)}</div></section>'
+            + f'<section class="section"><div class="wrap">{sh('Drei weitere Projekte. <span class="quiet">Drei völlig verschiedene Welten.</span>', "Ein Rechnungsmanagement-System, eine Juwelierkette mit vier Filialen und ein Industriekonzern mit über 1.500 Mitarbeitenden.", split=True)}{cases(ctx)}</div></section>'
             + f'<section class="section section--deep"><div class="wrap">{sh("Mehr aus unserer Arbeit", split=True)}<div class="more">{mcards}</div></div></section>'
             + f'<section class="section"><div class="wrap">{sh('Vorher, nachher – <span class="quiet">und was es gebracht hat.</span>', 'Was der Relaunch für RechnungsRadar gebracht hat.', split=True)}{results(ctx)}</div></section>'
             + f'<section class="section section--deep section--marquee"><div class="wrap">{sh("Kunden und Partner", "Unternehmen, die mit Medialyte arbeiten – vom Restaurant bis zum Industriekonzern.", split=True)}</div><div data-reveal>{marquee_rows(ctx, 2)}</div></section>'
@@ -488,7 +492,7 @@ PAGES = [
                 breadcrumb_schema([("Start", "/"), ("Leistungen", "/leistungen/"), ("Online-Marketing", "/leistungen/online-marketing/")]), faq_schema(FAQ_MKT)]},
     {"path": "/referenzen/", "active": "referenzen",
      "title": "Referenzen & Projekte | Medialyte Digitalagentur",
-     "desc": "Referenzen von Medialyte: RechnungsRadar, Juwelier Rubin, RITZ Instrument Transformers, Hubo d’Moran, FassadenTrio und mehr – mit Vorschau der ganzen Seite.",
+     "desc": "Referenzen von Medialyte: FassadenTrio, RechnungsRadar, Juwelier Rubin, RITZ Instrument Transformers, Hubo d’Moran und mehr – mit Vorschau der ganzen Seite.",
      "render": render_refs, "after": _after_dialog, "priority": "0.8",
      "schema": [breadcrumb_schema([("Start", "/"), ("Referenzen", "/referenzen/")])]},
     {"path": "/ueber-uns/", "active": "ueber-uns",

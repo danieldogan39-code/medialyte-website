@@ -264,7 +264,6 @@ html:not(.js) .po{justify-content:center}
 .spot__nums b{display:block;font-size:clamp(2.3rem,1.3rem + 2.8vw,4rem);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
 .spot__nums small{display:block;margin-top:8px;font-size:.95rem;color:var(--steel);max-width:22ch}
 .spot-after{margin-top:clamp(80px,10vw,150px)}
-.more--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){
   .spot__sub{grid-template-columns:minmax(0,1fr)}
   .spot__shot{aspect-ratio:16/10.5}
@@ -276,7 +275,6 @@ html:not(.js) .po{justify-content:center}
   .spot__nums{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spot__tile,.spot__tile--5{grid-column:span 6}
   .spot__tile--7{grid-column:1/-1}
-  .more--2{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
   .spot__tile,.spot__tile--5,.spot__tile--7{grid-column:1/-1}

@@ -369,18 +369,27 @@ def render_mkt(ctx):
 
 # ======================================================================= Weitere Seiten
 def render_refs(ctx):
+    # Weitere Projekte als große Karten: Name, Einordnung, Text, Adresse, Bild („shot“ = Aufnahme der Website, „logo“ = Logo des Kunden)
     more = [
-        ("Hubo d’Moran", "Gemeinnütziger Verein", "Zweisprachige Website für einen gemeinnützigen Verein mit Spendenbereich und Buchprojekt.", "https://hubodmoran.com/"),
-        ("DELUXE Design", "E-Commerce", "Hochwertiger Online-Shop auf Shopify für eine Luxusmarke.", ""),
+        ("Hubo d’Moran", "Gemeinnütziger Verein", "Zweisprachige Website für einen gemeinnützigen Verein mit Spendenbereich und Buchprojekt.", "https://hubodmoran.com/", ("shot", "hubo-dmoran")),
+        ("DELUXE Design", "E-Commerce", "Hochwertiger Online-Shop auf Shopify für eine Luxusmarke.", "", ("logo", "deluxe-design")),
     ]
+
+    def media(name, kind, key):
+        if kind == "shot":
+            return (f'<div class="mcard__media"><img src="{ctx.a("img/refs/" + key + ".webp")}" srcset="{ctx.a("img/refs/" + key + "-sm.webp")} 640w, {ctx.a("img/refs/" + key + ".webp")} 1200w" '
+                    f'sizes="(max-width: 900px) 92vw, 620px" width="1200" height="750" alt="Website {e(name)}" loading="lazy" decoding="async"></div>')
+        w, h = _LOGO_DIMS[key]
+        return f'<div class="mcard__media mcard__media--logo">{img(ctx, "img/logos/" + key + ".webp", w, h, "Logo " + name)}</div>'
+
     mcards = "".join(f"""
-<article data-reveal style="--rd:{i}"><span class="case__cat">{e(c)}</span><h3>{e(n)}</h3><p>{e(d)}</p>{f'<a class="link" href="{u}" target="_blank" rel="noopener">Website ansehen {icon("out")}</a>' if u else ''}</article>""" for i, (n, c, d, u) in enumerate(more))
+<article class="mcard" data-reveal style="--rd:{i}">{media(n, *m)}<div class="mcard__text"><span class="case__cat">{e(c)}</span><h3>{e(n)}</h3><p>{e(d)}</p>{f'<a class="link" href="{u}" target="_blank" rel="noopener">Website ansehen {icon("out")}</a>' if u else ''}</div></article>""" for i, (n, c, d, u, m) in enumerate(more))
     return (page_hero(ctx, [("Start", "/"), ("Referenzen", "")], 'Projekte, <span class="quiet">die Kunden gewinnen.</span>',
                       "Vom Handwerksbetrieb über die Juwelierkette bis zum Industriekonzern – eine Auswahl unserer Arbeiten. Öffnen Sie ein Projekt und scrollen Sie durch die ganze Seite.",
                       btn_book(ctx) + btn_wa(ctx))
             + f'<section class="section section--flush"><div class="wrap">{spotlight(ctx)}</div></section>'
             + f'<section class="section"><div class="wrap">{sh('Drei weitere Projekte. <span class="quiet">Drei völlig verschiedene Welten.</span>', "Ein Rechnungsmanagement-System, eine Juwelierkette mit vier Filialen und ein Industriekonzern mit über 1.500 Mitarbeitenden.", split=True)}{cases(ctx)}</div></section>'
-            + f'<section class="section section--deep"><div class="wrap">{sh("Mehr aus unserer Arbeit", split=True)}<div class="more more--2">{mcards}</div></div></section>'
+            + f'<section class="section section--deep"><div class="wrap">{sh("Mehr aus unserer Arbeit", "Zwei weitere Projekte, die zeigen, wie verschieden die Aufgaben sind: ein gemeinnütziger Verein und eine Luxusmarke.", split=True)}<div class="more more--2">{mcards}</div></div></section>'
             + f'<section class="section"><div class="wrap">{sh('Vorher, nachher – <span class="quiet">und was es gebracht hat.</span>', 'Was der Relaunch für RechnungsRadar gebracht hat.', split=True)}{results(ctx)}</div></section>'
             + f'<section class="section section--deep section--marquee"><div class="wrap">{sh("Kunden und Partner", "Unternehmen, die mit Medialyte arbeiten – vom Restaurant bis zum Industriekonzern.", split=True)}</div><div data-reveal>{marquee_rows(ctx, 2)}</div></section>'
             + closing(ctx, "Ihr Projekt als nächste Referenz?", "Erzählen Sie uns davon.", "Im kostenfreien Erstgespräch hören wir zu und sagen Ihnen, was sich lohnt. Ihr Angebot erhalten Sie innerhalb von 48 Stunden."))

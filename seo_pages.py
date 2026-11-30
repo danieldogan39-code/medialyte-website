@@ -12,7 +12,7 @@ belegbaren Angaben: keine erfundenen Zahlen, Preise oder Kundenstimmen.
 """
 from build import BRANCHEN, SERVICES, SERVICES_MORE, SITE, breadcrumb_schema, e, faq_schema, icon
 import mocks
-from parts import (FAQ_MAIN, btn_book, btn_wa, cases, closing, faq_block, feats, frame_img, page_hero, process, sh,
+from parts import (FAQ_MAIN, btn_book, btn_wa, cases, closing, faq_block, feats, foto, frame_img, page_hero, process, sh,
                    ticks)
 import re
 
@@ -95,13 +95,51 @@ def ref_visual(ctx, key, host, alt):
     return f'<div class="bvis">{frame_img(ctx, f"img/refs/{key}-long.webp", 1200, 2400, host, alt, lazy=False)}</div>'
 
 
+def shot_visual(ctx, key, host, alt, note):
+    """Aufnahme einer echten Kundenseite im Browserrahmen (1200 × 750), mit Hinweis, wessen Seite das ist."""
+    return (f'<figure class="bvis bvis--shot">{frame_img(ctx, f"img/refs/{key}.webp", 1200, 750, host, alt, lazy=False)}'
+            f'<figcaption>{e(note)}</figcaption></figure>')
+
+
+# Fotomotiv je Branche: (Datei, Bildbeschreibung). Für die Kacheln der Übersicht und den ersten Abschnitt der Branchenseite.
+MOTIVE = {
+    "/branchen/gastronomie/": ("gastronomie", "Ein kleines Restaurant vor der Öffnung: gedeckte Holztische am Fenster, im Hintergrund die Bar"),
+    "/branchen/handwerk/": ("handwerk", "Eine Hobelbank in einer Tischlerei mit Hobel, Stechbeiteln, Zollstock und einer halb fertigen Schublade"),
+    "/branchen/praxen/": ("praxen", "Der Empfang einer Arztpraxis mit hellem Holztresen, daneben ein Wartebereich mit Stühlen"),
+    "/branchen/kanzleien/": ("kanzleien", "Ein Schreibtisch in einer Kanzlei mit Akten, Notizbuch und Füllfederhalter, dahinter ein Regal mit Büchern"),
+    "/branchen/einzelhandel/": ("einzelhandel", "Ein inhabergeführter Laden für Wohnaccessoires mit Regalen voller Keramik und einem Tisch in der Mitte"),
+    "/branchen/dienstleister/": ("dienstleister", "Ein Behandlungsraum in einem Kosmetikstudio mit Liege, Handtuch und Lupenleuchte"),
+    "/branchen/industrie/": ("industrie", "Eine Fertigungshalle mit Werkzeugmaschinen, markierten Wegen und Paletten mit Metallteilen"),
+    "/branchen/vereine/": ("vereine", "Das Gelände eines kleinen Sportvereins am Abend: ein Fußballtor, dahinter das Vereinsheim"),
+}
+
+
+def btiles(ctx):
+    """Branchen als Kacheln mit Foto (Übersicht /branchen/). Das Bild ist Schmuck, der Name trägt den Link."""
+    lis = ""
+    for i, (p, n, t, _ic) in enumerate(BRANCHEN):
+        k = MOTIVE[p][0]
+        lis += (f'<li data-reveal style="--rd:{i % 4}"><a class="btile" href="{ctx.u(p)}"><span class="btile__pic">'
+                f'<img src="{ctx.a("img/motive/" + k + "-sm.webp")}" srcset="{ctx.a("img/motive/" + k + "-sm.webp")} 640w, {ctx.a("img/motive/" + k + ".webp")} 1280w" '
+                f'sizes="(max-width: 980px) 46vw, 310px" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>'
+                f'<span class="btile__text"><b>{n}</b><small>{t}</small></span><span class="btile__go" aria-hidden="true">{icon("arrow")}</span></a></li>')
+    return f'<ul class="btiles">{lis}</ul>'
+
+
+def bsplit(ctx, pic, title, lead):
+    """Abschnittskopf mit Foto: links das Bild, rechts Überschrift und Einleitung."""
+    return (f'<div class="split asplit bsplit"><div data-reveal="scale">{pic}</div>'
+            f'<div class="split__text asplit__text" data-reveal><h2 class="h2">{title}</h2><p class="lead">{lead}</p></div></div>')
+
+
 # ======================================================================= Leistungen: Übersicht
 def render_leistungen(ctx):
     core = [_SVC[p] for p, *_ in SERVICES]
     more = [s for s in ALL_SERVICES if s[0] not in {p for p, *_ in SERVICES}]
     return (page_hero(ctx, [("Start", "/"), ("Leistungen", "")], 'Alle Leistungen. <span class="quiet">Aus einer Hand.</span>',
                       "Website, Kundenmanagement-System, KI-Agent und Online-Marketing: Wir bauen, was Ihr Betrieb für neue Kunden braucht, und betreuen es danach weiter. Mit einem festen Ansprechpartner und einem Angebot innerhalb von 48 Stunden.",
-                      btn_book(ctx) + btn_wa(ctx))
+                      btn_book(ctx) + btn_wa(ctx),
+                      foto(ctx, "geraete", "Ein Schreibtisch am Fenster mit Laptop, Tablet und Smartphone, die alle dieselbe Website zeigen", "apic--hero", lazy=False))
             + f'<section class="section section--flush"><div class="wrap">{sh("Die vier Bausteine", "Die meisten Kunden starten mit einer neuen Website. Danach bauen wir weiter – so weit, wie es sich für Ihren Betrieb lohnt.", split=True)}{tiles(ctx, core, 2)}</div></section>'
             + related(ctx, "Spezialisierte Leistungen", more, "Für einzelne Aufgaben gibt es eigene Seiten mit allen Details.", deep=True)
             + f'<section class="section"><div class="wrap">{sh("So läuft ein Projekt ab", "Klar geplant und ohne Fachchinesisch – vom Erstgespräch bis zur laufenden Betreuung.", split=True)}{process()}</div></section>'
@@ -328,12 +366,23 @@ SUB_SERVICES = {
     },
 }
 
+# Bild im Kopf für Leistungsseiten ohne eigene Ansicht: echte Kundenseite, wo es eine gibt, sonst ein Fotomotiv
+SUB_VIS = {
+    "/leistungen/online-shop/": lambda ctx: shot_visual(ctx, "deluxe-design", "deluxe-design.com", "Online-Shop von DELUXE Design", "Aus unserer Arbeit: der Online-Shop von DELUXE Design"),
+    "/leistungen/landingpage/": lambda ctx: shot_visual(ctx, "fassadentrio-check", "fassaden-trio.de", "Kampagnenseite „Fassaden-Check“ von FassadenTrio", "Aus unserer Arbeit: die Kampagnenseite von FassadenTrio"),
+    "/leistungen/seo/": lambda ctx: foto(ctx, "karte", "Ein Smartphone auf einem Cafétisch zeigt eine Karte mit einer Standortnadel, daneben eine Tasse Kaffee", "apic--hero", lazy=False),
+    "/leistungen/social-media-marketing/": lambda ctx: foto(ctx, "dreh", "Ein Smartphone auf einem kleinen Stativ filmt einen Teller Pasta in einem Restaurant, daneben ein Videolicht", "apic--hero", lazy=False),
+}
+
+
 def render_sub(path):
     d = SUB_SERVICES[path]
 
     def r(ctx):
         vis = {"relaunch": mocks.relaunch, "campaign": mocks.campaign,
                "meta": lambda: rui.hero_cover("/ratgeber/meta-ads-facebook-instagram/", {"thema": "werbung"})}.get(d.get("visual"), lambda: "")()
+        if not vis and path in SUB_VIS:
+            vis = SUB_VIS[path](ctx)
         out = page_hero(ctx, [("Start", "/"), ("Leistungen", "/leistungen/"), (d["crumb"], "")], d["h1"], d["lead"],
                         btn_book(ctx, "Erstgespräch buchen", d["ask"]) + btn_wa(ctx), vis)
         out += f'<section class="section"><div class="wrap">{sh(d["why"][0], d["why"][1], split=True)}{feats(d["feats"], tone=d["tone"])}</div></section>'
@@ -406,6 +455,7 @@ BRANCH_PAGES = {
         "msgs": [("hammer", "Betriebsurlaub", "Wir sind vom 23.12. bis 2.1. im Betriebsurlaub. Bitte einen Hinweis auf die Seite."),
                  ("camera", "Neues Projekt", "Hier sind fünf Fotos von der neuen Treppe in Eiche, bitte bei den Projekten ergänzen."),
                  ("users", "Stelle", "Wir suchen ab sofort einen Gesellen, bitte eine Stellenanzeige auf die Website.")],
+        "case_ref": "fassadentrio", "case_title": ("FassadenTrio: Website, Film und Kampagne", "Für den Fassadenreiniger haben wir Website, Reportage-Film und Kampagne aus einem Guss gebaut – mit Anfrageformular samt Foto-Upload."),
         "faqs": [
             ("Lohnt sich eine Website, wenn wir eh ausgelastet sind?", "<p>Gerade dann: Eine gute Website bringt nicht nur mehr, sondern bessere Anfragen – mit allen Angaben und von Kunden, die zu Ihnen passen. Und sie hilft bei der Suche nach Fachkräften und Azubis.</p>"),
             ("Ich habe kaum Zeit für die Website. Wer pflegt sie?", "<p>Sie schicken Änderungen per WhatsApp – zum Beispiel neue Projektfotos von der Baustelle. Der KI-Agent setzt sie um. Um Technik, Updates und Sicherheit kümmern wir uns.</p>"),
@@ -571,6 +621,7 @@ BRANCH_PAGES = {
                  ("calendar", "Training", "Das Training am Donnerstag fällt in den Ferien aus.")],
         "ref_text": ("Hubo d’Moran", "Gemeinnütziger Verein", "Zweisprachige Website für einen gemeinnützigen Verein mit Spendenbereich und Buchprojekt."),
         "ref_url": "https://hubodmoran.com/",
+        "visual_shot": ("hubo-dmoran", "hubodmoran.com", "Website von Hubo d’Moran", "Aus unserer Arbeit: die Website von Hubo d’Moran"),
         "faqs": [
             ("Wer pflegt die Website, wenn der Vorstand wechselt?", "<p>Niemand muss ein System lernen: Änderungen gehen per WhatsApp an den KI-Agenten. Wechselt der Vorstand, geben Sie einfach neue Nummern frei.</p>"),
             ("Können wir Spenden über die Website sammeln?", "<p>Ja. Wir bauen einen Spendenbereich mit Erklärung, Bankverbindung und auf Wunsch einer Online-Zahlung ein.</p>"),
@@ -589,11 +640,18 @@ def render_branch(path):
             vis = site_visual(k)
         elif d.get("visual_ref"):
             vis = ref_visual(ctx, *d["visual_ref"])
+        elif d.get("visual_shot"):
+            vis = shot_visual(ctx, *d["visual_shot"])
         else:
             vis = ""
+        mk, malt = MOTIVE[path]
+        in_hero = not vis  # ohne Ansicht im Kopf steht das Foto dort, sonst im ersten Abschnitt
+        if in_hero:
+            vis = foto(ctx, mk, malt, "apic--hero", lazy=False)
         out = page_hero(ctx, [("Start", "/"), ("Branchen", "/branchen/"), (d["crumb"], "")], d["h1"], d["lead"],
                         btn_book(ctx, "Erstgespräch buchen", d["ask"]) + btn_wa(ctx), vis)
-        out += f'<section class="section"><div class="wrap">{sh(d["pain"][0], d["pain"][1], split=True)}{feats(d["feats"], tone="web")}</div></section>'
+        head = sh(d["pain"][0], d["pain"][1], split=True) if in_hero else bsplit(ctx, foto(ctx, mk, malt), d["pain"][0], d["pain"][1])
+        out += f'<section class="section"><div class="wrap">{head}{feats(d["feats"], tone="web")}</div></section>'
         st, sp, sl = d["sys"]
         out += (f'<section class="section section--deep"><div class="wrap split"><div class="split__text" data-reveal>'
                 f'<h2 class="h2">{st}</h2><p>{sp}</p>{btn_book(ctx, "System anfragen", "system")}</div>'
@@ -628,7 +686,7 @@ def render_branchen(ctx):
     return (page_hero(ctx, [("Start", "/"), ("Branchen", "")], 'Websites für jede Branche. <span class="quiet">Gemacht für Ihre Kunden.</span>',
                       "Ein Restaurant braucht die Reservierung, ein Handwerksbetrieb Anfragen mit Fotos, eine Praxis Online-Termine. Deshalb beginnen wir jedes Projekt mit Ihrer Branche und Ihrer Zielgruppe – nicht mit einer Vorlage. Wählen Sie Ihre Branche:",
                       btn_book(ctx) + btn_wa(ctx))
-            + f'<section class="section section--flush"><div class="wrap">{tiles(ctx, branch_tiles())}</div></section>'
+            + f'<section class="section section--flush"><div class="wrap">{btiles(ctx)}</div></section>'
             + f'<section class="section section--deep"><div class="wrap">{sh("Was alle Branchen gemeinsam haben", "Egal, was Sie anbieten: Ihre Website soll gefunden werden, überzeugen und Anfragen bringen – und danach ohne Aufwand aktuell bleiben.", split=True)}'
             + feats([("search", "Gefunden werden", "Schnelle Technik, klare Struktur und lokales SEO, damit Kunden Sie bei Google finden."),
                      ("target", "Überzeugen", "Texte und Gestaltung, die genau Ihre Zielgruppe ansprechen."),
@@ -654,7 +712,7 @@ def render_hamburg(ctx):
     return (page_hero(ctx, [("Start", "/"), ("Webdesign Hamburg", "")], 'Webdesign aus Hamburg – <span class="quiet">für Betriebe, die gefunden werden wollen.</span>',
                       "Medialyte ist eine Digitalagentur aus Hamburg. Wir bauen Websites, Kundenmanagement-Systeme und Kampagnen für Restaurants, Handwerksbetriebe, Praxen, Kanzleien, Händler und Industrie – in Hamburg persönlich vor Ort, deutschlandweit per Video-Call.",
                       btn_book(ctx) + btn_wa(ctx), ref_visual(ctx, "rubin", "rubin-gold.de", "Website von Juwelier Rubin"))
-            + f'<section class="section"><div class="wrap">{sh("Warum eine Agentur aus Hamburg?", "Weil kurze Wege die Zusammenarbeit leichter machen – und weil wir wissen, wie Kunden in Hamburg suchen.", split=True)}'
+            + f'<section class="section"><div class="wrap">{bsplit(ctx, foto(ctx, "hafen", "Ein Hafen in der Abenddämmerung: Kräne und Lichter spiegeln sich im Wasser", folder="about"), "Warum eine Agentur aus Hamburg?", "Weil kurze Wege die Zusammenarbeit leichter machen – und weil wir wissen, wie Kunden in Hamburg suchen.")}'
             + feats([("users", "Persönlich vor Ort", "Erstgespräch und Abstimmungen im Raum Hamburg gern bei Ihnen im Betrieb."),
                      ("pin", "Lokales SEO für Hamburg", "Sichtbar bei Suchen mit Stadtteil oder „in der Nähe“ – in den Ergebnissen und in Google Maps."),
                      ("search", "Google-Unternehmensprofil", "Vollständig, mit Leistungen, Fotos und Bewertungen – damit Sie im Kartenbereich auftauchen."),
@@ -680,7 +738,8 @@ def render_kontakt(ctx):
     lis = "".join(f'<li><a class="ftile {c}" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}><span class="ftile__ic">{icon(ic)}</span><span><small>{s}</small><b>{e(b)}</b></span></a></li>'
                   for ic, c, s, b, h, ext in t)
     return (page_hero(ctx, [("Start", "/"), ("Kontakt", "")], 'Kontakt – <span class="quiet">so erreichen Sie uns.</span>',
-                      f"Schreiben Sie uns per WhatsApp, rufen Sie an oder buchen Sie direkt ein kostenfreies Erstgespräch. Wir sind {e(SITE['hours'])} für Sie da und antworten persönlich.")
+                      f"Schreiben Sie uns per WhatsApp, rufen Sie an oder buchen Sie direkt ein kostenfreies Erstgespräch. Wir sind {e(SITE['hours'])} für Sie da und antworten persönlich.", "",
+                      foto(ctx, "nachricht", "Ein Smartphone mit einem Nachrichtenverlauf auf einem Schreibtisch, daneben eine Tasse", "apic--hero", lazy=False, folder="about"))
             + f'<section class="section section--flush"><div class="wrap"><ul class="footer__tiles kontakt__tiles">{lis}</ul>'
             + f'<p class="kontakt__note" data-reveal>Erreichbar {e(SITE["hours"])}. Termine per Video-Call, Telefon oder im Raum Hamburg bei Ihnen vor Ort. Einen Besuch in unserem Büro bieten wir nicht an.</p></div></section>'
             + f'<section class="section section--deep"><div class="wrap">{faq_block(ctx, [FAQ_MAIN[0], FAQ_MAIN[1], FAQ_MAIN[6]], "Vorab beantwortet")}</div></section>'

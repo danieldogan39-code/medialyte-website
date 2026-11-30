@@ -129,6 +129,14 @@ def ticks(items, cls=""):
     return f'<ul class="ticks{c}">' + "".join(f"<li>{icon('check')}<span>{i}</span></li>" for i in items) + "</ul>"
 
 
+def foto(ctx, key, alt, cls="", lazy=True, folder="motive", sizes="(max-width: 900px) 92vw, 640px"):
+    """Ruhiges Fotomotiv im Rahmen (1280 × 720, dazu eine kleine Fassung). Die Motive sind KI-erzeugt (ElevenLabs) und
+    zeigen bewusst keine Menschen: Sie stehen für eine Branche oder ein Thema, nie für einen Kunden oder unser Team."""
+    base = f"img/{folder}/{key}"
+    return (f'<span class="apic{" " + cls if cls else ""}"><img src="{ctx.a(base + ".webp")}" srcset="{ctx.a(base + "-sm.webp")} 640w, {ctx.a(base + ".webp")} 1280w" '
+            f'sizes="{sizes}" width="1280" height="720" alt="{e(alt)}" ' + ('loading="lazy" decoding="async"' if lazy else 'fetchpriority="high" decoding="async"') + '></span>')
+
+
 def img(ctx, src, w, h, alt, cls="", lazy=True, sizes="", srcset="", style=""):
     extra = ""
     if srcset:

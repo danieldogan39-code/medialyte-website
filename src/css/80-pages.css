@@ -106,6 +106,7 @@
 /* Wort des Inhabers: links die Karte mit Monogramm (Platz für ein Foto), rechts der Brief */
 .letter{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(32px,5vw,88px);align-items:start}
 .who{display:grid;gap:20px;justify-items:start;padding:clamp(24px,2.6vw,36px);border-radius:var(--r-lg);border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+@media (min-width:901px){.who{position:sticky;top:calc(var(--header-h) + 28px)}}
 .who__mono{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;font-size:2.6rem;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--text);background:radial-gradient(120% 120% at 30% 20%,var(--surface-3),var(--navy-lift));border:1px solid var(--line-3)}
 .who__name{display:grid;gap:4px}
 .who__name b{font-size:1.7rem;font-weight:600;letter-spacing:-.03em;line-height:1.1}

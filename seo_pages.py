@@ -739,7 +739,7 @@ def render_kontakt(ctx):
                   for ic, c, s, b, h, ext in t)
     return (page_hero(ctx, [("Start", "/"), ("Kontakt", "")], 'Kontakt – <span class="quiet">so erreichen Sie uns.</span>',
                       f"Schreiben Sie uns per WhatsApp, rufen Sie an oder buchen Sie direkt ein kostenfreies Erstgespräch. Wir sind {e(SITE['hours'])} für Sie da und antworten persönlich.", "",
-                      foto(ctx, "nachricht", "Ein Smartphone mit einem Nachrichtenverlauf auf einem Schreibtisch, daneben eine Tasse", "apic--hero", lazy=False, folder="about"))
+                      foto(ctx, "nachricht", "Ein Smartphone mit einem Nachrichtenverlauf auf einem Schreibtisch, daneben eine Tasse", "apic--hero apic--desk", lazy=False, folder="about"))
             + f'<section class="section section--flush"><div class="wrap"><ul class="footer__tiles kontakt__tiles">{lis}</ul>'
             + f'<p class="kontakt__note" data-reveal>Erreichbar {e(SITE["hours"])}. Termine per Video-Call, Telefon oder im Raum Hamburg bei Ihnen vor Ort. Einen Besuch in unserem Büro bieten wir nicht an.</p></div></section>'
             + f'<section class="section section--deep"><div class="wrap">{faq_block(ctx, [FAQ_MAIN[0], FAQ_MAIN[1], FAQ_MAIN[6]], "Vorab beantwortet")}</div></section>'

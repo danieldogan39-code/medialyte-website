@@ -91,6 +91,30 @@
 .more--2 h3{font-size:clamp(1.5rem,1.2rem + .9vw,2rem);letter-spacing:-.03em}
 .more--2 p{font-size:1.04rem;max-width:46ch}
 @media (max-width:900px){.more--2{grid-template-columns:minmax(0,1fr)}}
+.mcard__media--pic{background:var(--navy-deep)}
+.mcard__media--pic img{object-position:center}
+
+/* ---------- Über uns ---------- */
+/* Gestaltete Glas-Motive statt Fotos; Kennzahlen als Band; die Überzeugung groß gesetzt, darunter drei Schritte */
+.apic{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:var(--r-lg);border:1px solid var(--line-2);background:var(--navy-deep);box-shadow:var(--shadow-window)}
+.apic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.apic--hero{aspect-ratio:5/4}
+.apic--hero img{object-position:62% center}
+.deltas--band{margin-top:0}
+.why{display:grid;gap:clamp(36px,5vw,72px)}
+.why__h{max-width:19ch;font-size:clamp(2.4rem,1.2rem + 4.4vw,5.4rem);letter-spacing:-.046em;line-height:.98}
+.why__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
+.why__cols div{display:grid;gap:12px;align-content:start;padding-top:24px;border-top:1px solid var(--line-2)}
+.why__cols h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
+.why__cols p{font-size:1.04rem;line-height:1.6;color:var(--text-2)}
+.asplit__text{display:grid;gap:20px;justify-items:start}
+@media (max-width:900px){
+  .apic--hero{aspect-ratio:16/10}
+  .why__cols{grid-template-columns:minmax(0,1fr);gap:26px}
+  .deltas--band{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deltas--band .delta:nth-child(3){padding-left:0;border-left:0}
+  .deltas--band .delta:nth-child(n+3){padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
+}
 
 .notfound{min-height:62vh;display:grid;place-items:center;text-align:center;padding-top:var(--header-h)}
 .notfound__n{font-size:clamp(5rem,14vw,10rem);font-weight:600;line-height:1;letter-spacing:-.06em;color:var(--steel-2)}

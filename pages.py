@@ -396,32 +396,73 @@ def render_refs(ctx):
 
 
 def render_about(ctx):
+    """Über uns, vom Warum her: Kopf mit Bild, Kennzahlen, die Überzeugung in drei Schritten, vier Grundsätze mit Bild,
+    die Idee mit Selbstcheck, Hamburg und der Partner, Abschluss. Die Bilder sind gestaltete Glas-Motive (KI-erzeugt,
+    ElevenLabs), bewusst keine Fotos: kein Bild gibt vor, das Team oder ein Büro zu zeigen. Namen stehen hier keine."""
+    def pic(key, alt, cls="", lazy=True):
+        return (f'<span class="apic{" " + cls if cls else ""}"><img src="{ctx.a("img/about/" + key + ".webp")}" srcset="{ctx.a("img/about/" + key + "-sm.webp")} 640w, {ctx.a("img/about/" + key + ".webp")} 1280w" '
+                f'sizes="(max-width: 900px) 92vw, 640px" width="1280" height="720" alt="{e(alt)}" ' + ('loading="lazy" decoding="async"' if lazy else 'fetchpriority="high" decoding="async"') + '></span>')
+
     stats = f"""
-<div class="deltas deltas--grid">
+<div class="deltas deltas--band" data-reveal>
   <div class="delta"><b><span data-count="200">200</span>+</b><small>erfolgreiche Kampagnen</small></div>
   <div class="delta"><b><span data-count="48">48</span> h</b><small>bis zu Ihrem Angebot</small></div>
   <div class="delta"><b>2–4</b><small>Wochen bis zur neuen Website</small></div>
   <div class="delta"><b>1</b><small>fester Ansprechpartner für Ihr Projekt</small></div>
 </div>"""
-    values = [
-        ("target", "Erst verstehen, dann bauen", "Jede Lösung beginnt mit Ihrer Zielgruppe und Ihren Abläufen, nicht mit einer Vorlage."),
-        ("users", "Ein fester Ansprechpartner", "Sie sprechen immer mit Menschen, die Ihr Projekt kennen."),
-        ("shield", "Klare Angebote", "Pauschale plus Abo, transparent aufgeschlüsselt und ohne versteckte Kosten."),
-        ("spark", "Technik mit Zukunft", "Eigene KI-Agenten und moderne Technik ohne Plugin-Ballast."),
+    why = [
+        ("Was wir beobachten", "Viele Websites sind fertig, sobald sie online gehen. Danach veralten Öffnungszeiten, Anfragen verteilen sich auf Postfach, Telefon und WhatsApp, und Werbung führt auf Seiten, die niemand pflegt."),
+        ("Was wir daraus machen", "Wir bauen nicht nur die Seite, sondern den Weg dahinter: gefunden werden, überzeugen, anfragen, wiederkommen. Website, System und Werbung greifen ineinander – so weit, wie es sich für Ihren Betrieb lohnt."),
+        ("Warum wir bleiben", "Nach dem Livegang beginnt die eigentliche Arbeit. Ein KI-Agent hält Ihre Seite aktuell, wenn Sie ihm per WhatsApp schreiben, und unser Team ist da, wenn es um mehr geht."),
     ]
+    why_cols = "".join(f'<div data-reveal style="--rd:{i}"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(why))
+    # Grundsätze: Bild, Titel, Text, Bildbeschreibung
+    values = [
+        ("lupe", "Erst verstehen, dann bauen", "Jede Lösung beginnt mit Ihrer Zielgruppe und Ihren Abläufen, nicht mit einer Vorlage. Deshalb sehen Sie einen Entwurf, bevor wir fertig bauen.", "Eine Lupe aus Glas über dem Modell einer kleinen Ladenstraße"),
+        ("gespraech", "Ein fester Ansprechpartner", "Sie sprechen immer mit Menschen, die Ihr Projekt kennen – per Video, Telefon oder WhatsApp.", "Zwei Sprechblasen aus Glas, die sich überlagern"),
+        ("angebot", "Klare Angebote", "Pauschale plus Abo, transparent aufgeschlüsselt und ohne versteckte Kosten. Ihr Angebot erhalten Sie innerhalb von 48 Stunden.", "Ein durchsichtiges Blatt aus Glas mit einem roten Haken"),
+        ("bausteine", "Technik mit Zukunft", "Eigene KI-Agenten und moderne Technik ohne Plugin-Ballast – gebaut, um mit Ihrem Betrieb mitzuwachsen.", "Bausteine aus Glas, einer leuchtet rot, ein weiterer rastet gerade ein"),
+    ]
+    vcards = "".join(f"""
+<article class="mcard" data-reveal style="--rd:{i % 2}"><div class="mcard__media mcard__media--pic"><img src="{ctx.a('img/about/' + k + '.webp')}" srcset="{ctx.a('img/about/' + k + '-sm.webp')} 640w, {ctx.a('img/about/' + k + '.webp')} 1280w" sizes="(max-width: 900px) 92vw, 620px" width="1280" height="720" alt="{e(alt)}" loading="lazy" decoding="async"></div><div class="mcard__text"><h3>{e(t)}</h3><p>{e(d)}</p></div></article>""" for i, (k, t, d, alt) in enumerate(values))
     ionos = (f'<p class="trustline" data-reveal>{img(ctx, "img/logos/ionos-agency-partner.webp", 185, 100, "IONOS Agency Partner Official")}'
              '<span><b>Offizieller IONOS Agency Partner.</b> Ihre Website läuft auf der Infrastruktur von IONOS – betreut von uns, Sie müssen sich um nichts kümmern.</span></p>')
     return (page_hero(ctx, [("Start", "/"), ("Über uns", "")], 'Damit aus Besuchern Kunden werden. <span class="quiet">Und Kunden bleiben.</span>',
                       "Medialyte ist eine Digitalagentur aus Hamburg. Wir bauen Websites, Kundenmanagement-Systeme und Kampagnen für Betriebe in ganz Deutschland – und stellen jedem Kunden einen KI-Agenten zur Seite, der alles aktuell hält.",
-                      btn_book(ctx) + btn_wa(ctx), stats)
+                      btn_book(ctx) + btn_wa(ctx), pic("laden", "Ein kleiner Laden aus Glas mit offener, warm leuchtender Tür, auf die Glaskugeln zuschweben", "apic--hero", lazy=False))
             + f"""
+<section class="section section--flush"><div class="wrap">{stats}</div></section>
+<section class="section section--deep">
+  <div class="wrap why">
+    <h2 class="why__h" data-reveal>Eine Website ist kein Ziel. <span class="quiet">Sie ist der Anfang einer Kundenbeziehung.</span></h2>
+    <div class="why__cols">{why_cols}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {sh('Woran Sie uns erkennen', 'Vier Grundsätze, an denen Sie uns messen können – vom ersten Gespräch bis lange nach dem Livegang.', split=True)}
+    <div class="more more--2">{vcards}</div>
+  </div>
+</section>
 <section class="section section--deep">
   <div class="wrap">
     {sh('Unsere Idee: Vermehrung, Verbesserung, Verwaltung.', 'Ein Betrieb lebt von seinen Kundenbeziehungen. Deshalb sehen wir Website, System und Werbung nicht als einzelne Aufträge, sondern als Weg, den wir mit unseren Kunden gehen. Meist beginnt er mit einer neuen Website.', split=True)}
     {idea(ctx)}
   </div>
 </section>
-<section class="section"><div class="wrap">{sh('Wofür wir stehen', split=True)}{feats(values, 2, tone=["web", "crm", "ads", "ai"])}{ionos}</div></section>
+<section class="section">
+  <div class="wrap">
+    <div class="split asplit">
+      <div data-reveal="scale">{pic("karte", "Eine Standortnadel aus Glas auf einer dunklen Karte, von der Linien in alle Richtungen führen")}</div>
+      <div class="split__text asplit__text" data-reveal>
+        <h2 class="h2">Aus Hamburg. <span class="quiet">Für Betriebe in ganz Deutschland.</span></h2>
+        <p class="lead">Unser Sitz ist in Hamburg, unsere Kunden sitzen in ganz Deutschland. Wir arbeiten per Video-Call, Telefon und WhatsApp – in Hamburg gern auch persönlich bei Ihnen vor Ort.</p>
+        <a class="link" href="{ctx.u('/webdesign-hamburg/')}">Webdesign in Hamburg {icon('arrow')}</a>
+      </div>
+    </div>
+    {ionos}
+  </div>
+</section>
 """ + closing(ctx, "Lernen wir uns kennen.", "Im kostenfreien Erstgespräch.", "30 Minuten per Video, Telefon oder im Raum Hamburg bei Ihnen vor Ort. Sie erzählen von Ihrem Betrieb, wir sagen ehrlich, was sich lohnt. Ihr Angebot folgt innerhalb von 48 Stunden."))
 
 

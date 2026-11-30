@@ -372,7 +372,7 @@ def render_refs(ctx):
     # Weitere Projekte als große Karten: Name, Einordnung, Text, Adresse, Bild („shot“ = Aufnahme der Website, „logo“ = Logo des Kunden)
     more = [
         ("Hubo d’Moran", "Gemeinnütziger Verein", "Zweisprachige Website für einen gemeinnützigen Verein mit Spendenbereich und Buchprojekt.", "https://hubodmoran.com/", ("shot", "hubo-dmoran")),
-        ("DELUXE Design", "E-Commerce", "Hochwertiger Online-Shop auf Shopify für eine Luxusmarke.", "", ("logo", "deluxe-design")),
+        ("DELUXE Design", "E-Commerce", "Hochwertiger Online-Shop auf Shopify für Wohnaccessoires aus Akazienholz und Keramik.", "https://deluxe-design.com/", ("shot", "deluxe-design")),
     ]
 
     def media(name, kind, key):
@@ -389,7 +389,7 @@ def render_refs(ctx):
                       btn_book(ctx) + btn_wa(ctx))
             + f'<section class="section section--flush"><div class="wrap">{spotlight(ctx)}</div></section>'
             + f'<section class="section"><div class="wrap">{sh('Drei weitere Projekte. <span class="quiet">Drei völlig verschiedene Welten.</span>', "Ein Rechnungsmanagement-System, eine Juwelierkette mit vier Filialen und ein Industriekonzern mit über 1.500 Mitarbeitenden.", split=True)}{cases(ctx)}</div></section>'
-            + f'<section class="section section--deep"><div class="wrap">{sh("Mehr aus unserer Arbeit", "Zwei weitere Projekte, die zeigen, wie verschieden die Aufgaben sind: ein gemeinnütziger Verein und eine Luxusmarke.", split=True)}<div class="more more--2">{mcards}</div></div></section>'
+            + f'<section class="section section--deep"><div class="wrap">{sh("Mehr aus unserer Arbeit", "Zwei weitere Projekte, die zeigen, wie verschieden die Aufgaben sind: ein gemeinnütziger Verein und ein Online-Shop für Wohnaccessoires.", split=True)}<div class="more more--2">{mcards}</div></div></section>'
             + f'<section class="section"><div class="wrap">{sh('Vorher, nachher – <span class="quiet">und was es gebracht hat.</span>', 'Was der Relaunch für RechnungsRadar gebracht hat.', split=True)}{results(ctx)}</div></section>'
             + f'<section class="section section--deep section--marquee"><div class="wrap">{sh("Kunden und Partner", "Unternehmen, die mit Medialyte arbeiten – vom Restaurant bis zum Industriekonzern.", split=True)}</div><div data-reveal>{marquee_rows(ctx, 2)}</div></section>'
             + closing(ctx, "Ihr Projekt als nächste Referenz?", "Erzählen Sie uns davon.", "Im kostenfreien Erstgespräch hören wir zu und sagen Ihnen, was sich lohnt. Ihr Angebot erhalten Sie innerhalb von 48 Stunden."))
